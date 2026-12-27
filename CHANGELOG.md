@@ -1,5 +1,11 @@
 # Version history
 
+## v1.1.0 — Complete bilingual release
+
+- Full Simplified Chinese manuscript and editable LaTeX source, corresponding to the revised English manuscript.
+- Added a theorem-to-source crosswalk and manuscript build instructions.
+- English revision and certified mathematical source are unchanged.
+
 ## v1.0.1 — Documentation and reproducibility refinement
 
 - Explicitly credit prior solutions of the order-three problem and clarify the relationship to Monterde's qualitative obstruction and Balani's quantitative circulant result.

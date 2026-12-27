@@ -1,0 +1,125 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,mathtools,booktabs}
+\setmainfont{Noto Serif CJK SC}[ItalicFont=Noto Serif CJK SC,ItalicFeatures={FakeSlant=0.15}]
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{Latin Modern Mono}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!65!black,urlcolor=blue!65!black]{hyperref}
+\usepackage{xcolor}
+\hypersetup{pdfauthor={},pdftitle={实正交矩阵最大元素绝对值的锐下界}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\newtheoremstyle{cnthm}{6pt}{6pt}{\normalfont}{}{\bfseries}{。}{0.5em}{}
+\theoremstyle{cnthm}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\newtheorem{corollary}{推论}
+\renewcommand{\proofname}{证明}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.12}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 实正交矩阵最大元素绝对值的锐下界\par}
+\vspace{3mm}
+{\large Conference 矩阵的刚性及其在量子行走中的应用\par}
+\vspace{4mm}
+2026 年 12 月 27 日
+\end{center}
+\begin{abstract}
+给定实正交矩阵 $O\in O(n)$，考虑其最大元素绝对值 $\|O\|_{\max}$。本文证明，当 $n\equiv2\pmod4$ 且 $n\ge6$ 时，任意实正交矩阵均满足 $\|O\|_{\max}\ge(n-1)^{-1/2}$。等号成立当且仅当该阶数存在对称 conference 矩阵；所有等号情形通过独立的行列符号变换、置换及尺度归一化均可化为这类矩阵。由此解决了 conference 阶数上的最优值猜想，特别是所有 $n=q+1$、其中 $q\equiv1\pmod4$ 为奇素数幂的 Paley 阶数。证明的核心是一条两行符号舍入不等式；同一不等式还给出奇数阶的改进下界，以及二部量子行走精确随机时间均匀混合中单个采样时刻概率的上界。
+\end{abstract}
+\section{引言}
+定义
+\begin{equation}
+ u(n)=\min_{O\in O(n)}\|O\|_{\max},\qquad
+ \|O\|_{\max}=\max_{1\le i,j\le n}|O_{ij}|.
+\end{equation}
+正交群的紧性保证最小值存在。由任意一行的单位范数可得 $u(n)\ge n^{-1/2}$，等号成立当且仅当存在 $n$ 阶实 Hadamard 矩阵。将 $O(n)$ 换为 $SO(n)$ 不改变最优值，因为改变一行的符号即可调整行列式。Jaming 和 Matolcsi 系统研究了平坦正交矩阵的存在问题\cite{jaming}；Alexeev、Jasper 和 Mixon 给出了近期的一般渐近上界\cite{alexeev}。在不具有 Hadamard 矩阵的阶数，精确最优值的确定更为困难。Mohan 证明了归一化 conference 矩阵在逐元素 $p$-范数优化中的局部极小性\cite{pah}。Teixeira 根据数值探索明确提出了 conference 阶数上全局最优性的猜想\cite{mo}。
+
+本文给出全局最优值及全部极值矩阵的刻画。我们不主张在此前未知的阶数构造出 conference 矩阵；核心贡献是锐下界、等号刚性及其推论。经典 Paley 构造的归属仍为 Paley\cite{paley}。
+\section{两行符号舍入不等式}
+\begin{lemma}[符号亏损]\label{lem:round}
+设 $R$ 的各行为长度 $n$ 的标准正交实向量。令 $M=\|R\|_{\max}>0$、$B=R/M$ 及 $d=n-M^{-2}$。将 $B$ 的元素符号化，零元素任取正或负号，记所得符号矩阵为 $S$。则对任意不同的行 $i,j$，
+\begin{equation}\label{eq:deficit}
+ |\langle S_i,S_j\rangle|\le 2d.
+\end{equation}
+若等号成立，则对应的 $B$ 的两行所有元素均属于 $\{0,\pm1\}$。
+\end{lemma}
+\begin{proof}
+必要时同时改变其中一行及对应符号行的符号，使两行符号相同的列集合 $P$ 与符号相异的列集合 $Q$ 满足 $\delta=|P|-|Q|=|\langle S_i,S_j\rangle|\ge0$。令 $x_k=|B_{ik}|$，$y_k=|B_{jk}|$。正交性给出 $\sum_P x_ky_k=\sum_Q x_ky_k$，于是
+\begin{align}
+ \delta&=\sum_{k\in P}(1-x_ky_k)-\sum_{k\in Q}(1-x_ky_k)\notag\\
+ &\le\sum_{k\in P}(1-x_ky_k)\notag\\
+ &\le\sum_{k\in P}[(1-x_k^2)+(1-y_k^2)]\notag\\
+ &\le2d.\label{eq:chain}
+\end{align}
+第二个不等式源于 $[0,1]^2$ 上的 $x^2+y^2-xy\le\max(x^2,y^2)\le1$，其取等条件仅为 $(0,1),(1,0),(1,1)$。若式\eqref{eq:chain} 处处取等，则 $P$ 上每一对模值均处于这三个角点之一，$Q$ 上则必须满足 $x_ky_k=1$。因而两行所有元素均为 $0$ 或 $\pm1$。
+\end{proof}
+\section{Conference 阶数上的全局最优性}
+\begin{theorem}\label{thm:even}
+若 $n\equiv2\pmod4$ 且 $n\ge6$，则
+\begin{equation}\label{eq:main}
+ u(n)\ge\frac{1}{\sqrt{n-1}}.
+\end{equation}
+等号成立当且仅当存在 $n$ 阶对称 conference 矩阵。此时全部极值矩阵均可通过独立的行列带符号置换化为某个此类矩阵除以 $\sqrt{n-1}$。
+\end{theorem}
+\begin{proof}
+当 $n\equiv2\pmod4$ 时，不可能存在三条长度为 $n$ 的两两正交符号行。否则经逐坐标符号变换可将第一行化为全 $+1$，第二、三行各有 $n/2$ 个负号；它们的 Hamming 距离必为偶数，但正交性要求该距离等于奇数 $n/2$，矛盾。故任意 $O\in O(n)$ 的符号行之间至少存在一对不正交者。其内积为非零偶整数，绝对值至少为 $2$。由引理\ref{lem:round} 得 $d\ge1$，从而式\eqref{eq:main} 成立。
+
+若等号成立，则 $d=1$。任何不正交的符号行对内积绝对值均为 $2$，故在引理\ref{lem:round} 中取等；对应的缩放行恰有一个零元素，其余元素的模均为一。至多有一条符号行与所有其他行均正交，否则这两条行与任意第三条行会构成正交三元组。因此，$B$ 中除至多一行外，均具有上述形式。又每列的平方范数为 $n-1$，减去已知各行的整数贡献后，剩余行的相应平方元素若存在，必为 $[0,1]$ 中的整数。于是该行也恰有一个零元素。每列同样恰有一个零元素，经列置换可将全部零元素置于对角线上。再结合 $BB^{\mathsf T}=(n-1)I$，所得即为 conference 矩阵。
+
+以下证明其可等价变换为对称矩阵。通过独立的行列符号变换将第一行及第一列的全部非零元素化为 $+1$。其与第一行的正交性表明，对任意 $i>1$，第 $i$ 行在第一列之外的 $n-2$ 个非零元素之积为 $+1$，因为其中负号恰有偶数个，即 $(n-2)/2$ 个。对不同的 $i,j>1$，正交性表明两行在列 $1,i,j$ 之外的元素乘积之和为 $-1$；因此这 $n-3$ 个乘积中负号同样恰有 $(n-2)/2$ 个，故乘积为 $+1$。比较两行上述符号积，得到 $B_{ij}B_{ji}=1$，矩阵对称。反之，任意对称 conference 矩阵除以 $\sqrt{n-1}$ 后为正交矩阵并达到式\eqref{eq:main} 的下界。
+\end{proof}
+\begin{corollary}[Paley 阶数]\label{cor:paley}
+设 $q\equiv1\pmod4$ 为奇素数幂，则 $u(q+1)=q^{-1/2}$。
+\end{corollary}
+\begin{proof}
+经典 Paley 构造\cite{paley} 使用有限域 $\mathbb F_q$ 的二次特征标 $\chi$，约定 $\chi(0)=0$。以 $\mathbb F_q\cup\{\infty\}$ 为指标集合，定义有限指标上的 $C_{xy}=\chi(x-y)$，并令 $C_{\infty,x}=C_{x,\infty}=1$、$C_{\infty,\infty}=0$。由 $\chi(-1)=1$ 知其对称；利用特征标零和关系及不同 $x,y$ 时的恒等式 $\sum_z\chi(z-x)\chi(z-y)=-1$，可得 $CC^{\mathsf T}=qI$。后一个恒等式可由变量代换 $(z-x)/(z-y)$ 得到，该代换将 $\mathbb F_q\setminus\{y\}$ 双射至 $\mathbb F_q\setminus\{1\}$。应用定理\ref{thm:even} 即得结论。
+\end{proof}
+\section{奇数阶情形}
+\begin{theorem}\label{thm:odd}
+对任意奇数 $n\ge3$，
+\begin{equation}
+ u(n)\ge(n-3/4)^{-1/2},
+\end{equation}
+且上述阶数中仅在 $n=3$ 时取等。此外，若 $n\equiv1\pmod4$ 且 $2n-1$ 非完全平方数，或 $n\equiv3\pmod4$ 且不存在 $n+1$ 阶 Hadamard 矩阵，则 $u(n)\ge(n-3/2)^{-1/2}$。
+\end{theorem}
+\begin{proof}
+奇数阶的任意两条符号行的内积均为奇整数。若 $d\ge1$，则第一个下界已成立；否则 $B$ 的每个元素模值均至少为 $r=\sqrt{1-d}$。对任意一对元素模值，
+\[
+1-xy=(1-x)+x(1-y)\le(1-x)+(1-y)
+\le\frac{(1-x^2)+(1-y^2)}{1+r}.
+\]
+代入式\eqref{eq:chain} 的前一个不等式，得到 $1\le\delta\le2d/(1+r)=2(1-r)$；于是 $r\le1/2$，故 $d\ge3/4$。
+
+设 $d=3/4$。此时每一对行均在上述不等式中取等，所有非单位模值必为 $r=1/2$，故每行、每列均恰有一个模为 $1/2$ 的元素。通过列置换将这些元素置于对角线上，再变换各行符号令对角元素为 $+1/2$。任意两条不同的行，在各自对角坐标之外的 $n-2$ 个元素乘积之和为奇整数。剩余两个乘积均为 $\pm1/2$，要与该整数抵消，二者必同号。于是 $B=S+I/2$，其中 $S$ 是零对角、非对角元素为 $\pm1$ 的对称符号矩阵。由 $B^2=(n-3/4)I$ 得 $S^2+S=(n-1)I$。$S$ 的迹为零，可能的特征值为 $(-1\pm\sqrt{4n-3})/2$，因而 $k=\sqrt{4n-3}$ 为整除 $n$ 的整数。结合 $4n=k^2+3$ 可知 $k\mid3$，对于 $n\ge3$，等号只能在 $n=3$ 成立。此时 $(3I-2J)/3$ 达到 $2/3$，其中 $J$ 为全一矩阵。$u(3)=2/3$ 已在讨论\cite{mo} 中得到证明，包括 Teixeira 转述的 D. Meyer 证明与 GH from MO 给出的证明。
+
+为推出强化下界，将各符号行归一化至负号个数为偶数。若所有不同行之间的符号内积绝对值均为一，则这些内积均同余于 $n$ 模 $4$。当 $n\equiv1\pmod4$ 时，符号行的 Gram 矩阵为 $(n-1)I+J$，其行列式 $(n-1)^{n-1}(2n-1)$ 必为平方数，故 $2n-1$ 为平方数。当 $n\equiv3\pmod4$ 时，Gram 矩阵为 $(n+1)I-J$；补上一列全一元素即得到长度 $n+1$、平方范数为 $n+1$ 的 $n$ 条正交符号行。将其补全为方形正交阵后，由各列范数可知最后一行仍由符号构成，因而存在 $n+1$ 阶 Hadamard 矩阵。若任一相应必要条件不成立，则必存在一对符号行，内积绝对值至少为三。应用引理\ref{lem:round} 得 $d\ge3/2$。
+\end{proof}
+\section{量子行走中的应用}
+对实二部哈密顿量 $A=\left(\begin{smallmatrix}0&B\\B^{\mathsf T}&0\end{smallmatrix}\right)$，令 $D=\operatorname{diag}(I,iI)$。$D^*(iA)D$ 为实反对称矩阵，因此 $D^*e^{itA}D$ 为实正交矩阵，且与传播算符 $U(t)=e^{itA}$ 具有相同的逐元素模值。当 $n\equiv2\pmod4$、$n\ge6$ 时，其跃迁概率矩阵 $M(t)=|U(t)|^{\circ2}$ 满足
+\begin{equation}\label{eq:quantum}
+ \max_{x,y}M_{xy}(t)\ge\frac1{n-1},\qquad
+ \max_{x,y}\left(M_{xy}(t)-\frac1n\right)\ge\frac1{n(n-1)}.
+\end{equation}
+奇数阶的对应下界为 $1/(n-3/4)$。除二阶例外，加权二部图的全局近似均匀混合所需的定性阶数限制已由 Monterde 给出\cite[定理9]{monterde}。Balani 对任意偶数阶 $n\ge6$ 的实二部循环哈密顿量证明了绝对偏差至少为 $1/n^2$ 的定量界\cite[定理1.1]{balani}。式\eqref{eq:quantum} 在 $n\equiv2\pmod4$ 时将其加强为至少 $1/[n(n-1)]$ 的单侧正偏差，且无需循环对称性，最大值取遍所有起点和终点。Balani 覆盖的其他阶数不能由本论证推出。以下资源界所讨论的是另一种混合概念，即按照选定的时间分布取平均。
+
+当 $n\equiv2\pmod4$ 且 $n\ge6$ 时，若离散随机观测时间产生精确均匀平均混合，即 $\sum_j p_jM(t_j)=J/n$，由非负性和式\eqref{eq:quantum}，任意时刻 $t_j$ 的概率均满足 $p_j\le(n-1)/n$。因此 $H(p)\ge h_2(1/n)$，其中 $h_2$ 表示二元 Shannon 熵。取等要求分布具有两个原子，概率分别为 $(n-1)/n$ 与 $1/n$。由定理\ref{thm:even}，主导时刻的混合矩阵必须为 $(J-P)/(n-1)$，其中 $P$ 为置换矩阵，第二个时刻的混合矩阵必须为 $P$。反之，具有这两个混合矩阵的时刻配对能够达到熵下界。上述结果是对具有相应随机时间混合律的图的资源约束，不构成所有二部图均存在此类混合律的断言。
+
+\section*{可复现性与 AI 使用声明}
+本文给出解析证明。附带的整数算术检验在十六个阶数上复现标准 Paley conference 矩阵，并在有理网格上检验基本标量等号条件；有限检验并不替代一般性证明。核心下界、完整的 conference 等号刚性和存在性等价刻画、奇数阶基本下界均已在 Lean 4.36.0 中编译，并使用官方 checker 完成重放，仅依赖标准公理。其余推论由解析论证给出，经典 Paley 构造已注明来源。数学发现、推导、代码、文献调研及论文撰写均由 OpenAI ChatGPT（包括 Dot 助手）实质性生成或辅助完成。本文为匿名研究稿，未声称经过独立人类同行评审。
+
+\begin{thebibliography}{9}
+\bibitem{paley} R. E. A. Paley, On orthogonal matrices, \emph{J. Math. Phys.} 12 (1933), 311--320. \href{https://doi.org/10.1002/sapm1933121311}{doi:10.1002/sapm1933121311}.
+\bibitem{jaming} P. Jaming and M. Matolcsi, On the existence of flat orthogonal matrices, \emph{Acta Math. Hungar.} 147 (2015), 179--188. \href{https://doi.org/10.1007/s10474-015-0517-6}{doi:10.1007/s10474-015-0517-6}.
+\bibitem{alexeev} B. Alexeev, J. Jasper and D. G. Mixon, Asymptotically optimal approximate Hadamard matrices, \emph{Bull. Lond. Math. Soc.} 58 (2026), e70525. \href{https://doi.org/10.1112/blms.70525}{doi:10.1112/blms.70525}.
+\bibitem{pah} M. T. Mohan, On some $p$-almost Hadamard matrices, \emph{Operators and Matrices} 13 (2019), 253--281. \href{https://doi.org/10.7153/oam-2019-13-17}{doi:10.7153/oam-2019-13-17}.
+\bibitem{mo} I. G. Teixeira, MathOverflow \#508520, question and conference-order conjecture (2026). \href{https://mathoverflow.net/questions/508520/}{Original discussion}.
+\bibitem{monterde} H. Monterde, Local $\epsilon$-uniform mixing in continuous quantum walks (2026), \href{https://arxiv.org/abs/2603.20977}{arXiv:2603.20977}.
+\bibitem{balani} R. Balani, Uniform mixing of continuous-time quantum walks on cycles and Schanuel's conjecture (2026), \href{https://arxiv.org/abs/2612.33602v2}{arXiv:2612.33602v2}.
+\end{thebibliography}
+\end{document}

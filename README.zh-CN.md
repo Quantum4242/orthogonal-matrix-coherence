@@ -4,7 +4,9 @@
 
 证明的核心是符号舍入不等式：把正交矩阵缩放至最大元素绝对值为 1，设各行平方模之和为 R，亏损为 $d=n-R$，则任意两行的符号向量内积绝对值不超过 $2d$。当 $n\equiv2\pmod4$ 时，不存在三条两两正交的符号行，必有一对符号内积绝对值至少2，因此 $d\ge1$。再分析等号即可得到 conference 刚性。
 
-- [英文论文](paper/main.pdf)；[LaTeX 源码](paper/main.tex)
+- [英文论文](paper/main.pdf)；[英文 LaTeX 源码](paper/main.tex)
+- [完整中文论文](paper/main.zh-CN.pdf)；[中文 LaTeX 源码](paper/main.zh-CN.tex)
+- [定理与形式化源码对应关系及复现说明](VERIFICATION.md)
 - [核心 Lean 证明](Lean/Coherence.lean)、[刚性与奇数阶下界](Lean/Rigidity.lean)、[conference 等价刻画](Lean/Conference.lean)
 - [验证方法与日志](verification/local-audit.txt)、[整数算术复核](reproduction/orthogonal-coherence-replay.mjs)
 
