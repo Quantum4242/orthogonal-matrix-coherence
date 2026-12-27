@@ -15,9 +15,9 @@ cd "$WORK/mathlib"
 export MATHLIB_CACHE_DIR="$WORK/cache"
 mkdir -p "$MATHLIB_CACHE_DIR"
 lake exe cache get Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Basic.Real.Basic Mathlib.Tactic
-cp "$ROOT/Lean/Coherence.lean" .
-if grep -En '\b(sorry|admit|native_decide|axiom)\b' Coherence.lean; then echo 'Forbidden declaration or tactic'; exit 1; fi
-lake env lean -o Coherence.olean Coherence.lean | tee "$WORK/compile.log"
+for name in Coherence Rigidity Conference; do cp "$ROOT/Lean/$name.lean" .; done
+if grep -En '\b(sorry|admit|native_decide|axiom)\b' Coherence.lean Rigidity.lean Conference.lean; then echo 'Forbidden declaration or tactic'; exit 1; fi
+lake env bash -c 'set -euo pipefail; export LEAN_PATH="$LEAN_PATH:$PWD"; for m in Coherence Rigidity Conference; do lean -o "$m.olean" "$m.lean"; done' | tee "$WORK/compile.log"
 ! grep -q 'sorryAx' "$WORK/compile.log"
-lake env bash -c 'export LEAN_PATH="$LEAN_PATH:$PWD"; leanchecker --verbose Coherence' | tee "$WORK/replay.log"
-echo 'Fresh compilation and official replay completed.'
+lake env bash -c 'set -euo pipefail; export LEAN_PATH="$LEAN_PATH:$PWD"; for m in Coherence Rigidity Conference; do leanchecker --verbose "$m"; done' | tee "$WORK/replay.log"
+echo 'Fresh compilation and official replay completed for all three modules.'

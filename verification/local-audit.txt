@@ -1,5 +1,7 @@
 Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)
 Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
-Command: lake env lean -o Coherence.olean Coherence.lean
-Compiler exit 0; official leanchecker Coherence exit 0.
-Main theorem axioms: propext, Classical.choice, Quot.sound.
+Three modules compiled in order: Coherence, Rigidity, Conference.
+Official leanchecker --verbose replay of each module exited 0.
+Eleven printed axiom reports, all exactly propext, Classical.choice, Quot.sound.
+First independent GitHub Actions replay (initial core theorem) passed: run 52087761654.
+The paper’s odd-order equality analysis, Paley construction and quantum application are analytic; the global conference equality characterization is formally certified.

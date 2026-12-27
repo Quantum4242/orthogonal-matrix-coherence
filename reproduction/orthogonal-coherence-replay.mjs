@@ -27,4 +27,3 @@ let parity=0;for(let n=6;n<=102;n+=4)for(let h=0;h<=n/2;h++){let dot=4*h-n;asser
 // Exact equality witness for odd n=3: B=3I/2-J, scale by 2 to integer 3I-2J.
 const B=[[1,-2,-2],[-2,1,-2],[-2,-2,1]];for(let i=0;i<3;i++)for(let j=0;j<3;j++)assert(B[i].reduce((s,x,k)=>s+x*B[j][k],0)===(i===j?9:0),"n=3 witness");
 console.log("PASS",witnessCount,"Paley orders,",rowsChecked,"rows,",entryChecks,"exact Gram entries,",scalars,"scalar tests,",parity,"parity checks; n=3 equality verified.");
-

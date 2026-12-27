@@ -1,1 +1,14 @@
 'OrthogonalCoherence.conference_coherence_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrthogonalCoherence.odd_coherence_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrthogonalCoherence.conference_zero_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrthogonalCoherence.scaled_odd_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrthogonalCoherence.extremal_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrthogonalCoherence.scaled_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrthogonalCoherence.conference_equality_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrthogonalCoherence.conference_equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrthogonalCoherence.conference_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrthogonalCoherence.normalized_conference_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrthogonalCoherence.conference_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Coherence
+replaying Rigidity
+replaying Conference
