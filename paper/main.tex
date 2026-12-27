@@ -1,0 +1,112 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={Sharp Entrywise Bounds for Real Orthogonal Matrices}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\maxnorm}{\lVert\cdot\rVert_{\max}}
+\title{Sharp Entrywise Bounds for Real Orthogonal Matrices\\[1mm]\large Conference-Matrix Rigidity and a Quantum-Walk Application}
+\author{}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $O\in O(n)$, consider the largest absolute entry $\|O\|_{\max}$.
+We prove that, when $n\equiv2\pmod4$ and $n\ge6$, every real orthogonal matrix satisfies $\|O\|_{\max}\ge(n-1)^{-1/2}$. Equality is attainable exactly at orders admitting a symmetric conference matrix; all equality cases are conference matrices up to scaling and signed row and column permutations. This settles the proposed conference-order value, in particular for all Paley orders $n=q+1$ with $q\equiv1\pmod4$ an odd prime power. The proof is based on a two-row sign-rounding inequality. The same inequality yields a strict improvement of the trivial bound at odd orders, and bounds the dominant probability of an exact random-time uniform mixing law for bipartite quantum walks.
+\end{abstract}
+
+\section{Introduction}
+Define
+\begin{equation}
+ u(n)=\min_{O\in O(n)}\|O\|_{\max},\qquad
+ \|O\|_{\max}=\max_{1\le i,j\le n}|O_{ij}|.
+\end{equation}
+Compactness ensures attainment. The norm of any row gives $u(n)\ge n^{-1/2}$, with equality exactly when a real Hadamard matrix of order $n$ exists. The value is unchanged when $O(n)$ is replaced by $SO(n)$, since a row sign change adjusts the determinant. Flat orthogonal matrices were studied systematically by Jaming and Matolcsi \cite{jaming}; recent general asymptotic upper bounds are given in \cite{alexeev}. At non-Hadamard orders exact sharp values are more elusive. The local optimality of normalized conference matrices was proved in \cite{pah}. Teixeira \cite{mo} explicitly conjectured their global optimality at conference orders, supported by numerical exploration.
+
+The present argument establishes that global value and describes all extremizers. No existence theorem for conference matrices at currently unknown orders is claimed. The contribution is the lower bound, equality rigidity and their consequences, not Paley's classical construction \cite{paley}.
+
+\section{A two-row rounding inequality}
+\begin{lemma}[Sign deficit]\label{lem:round}
+Let $R$ be a real matrix whose rows are orthonormal vectors of length $n$. For $M=\|R\|_{\max}>0$, put $B=R/M$ and $d=n-M^{-2}$. Choose arbitrary signs for zero entries and let $S$ be the entrywise sign matrix of $B$. Then for distinct rows $i,j$,
+\begin{equation}\label{eq:deficit}
+ |\langle S_i,S_j\rangle|\le 2d.
+\end{equation}
+If equality holds, then both corresponding rows of $B$ have all entries in $\{0,\pm1\}$.
+\end{lemma}
+\begin{proof}
+Reverse the sign of one row and its chosen sign row if necessary. Let $P$ and $Q$ be the columns where their signs agree and disagree, respectively, so that $\delta=|P|-|Q|=|\langle S_i,S_j\rangle|\ge0$. Write $x_k=|B_{ik}|$, $y_k=|B_{jk}|$. Orthogonality says $\sum_P x_ky_k=\sum_Q x_ky_k$. Hence
+\begin{align}
+ \delta&=\sum_{k\in P}(1-x_ky_k)-\sum_{k\in Q}(1-x_ky_k)\nonumber\\
+ &\le\sum_{k\in P}(1-x_ky_k)\nonumber\\
+ &\le\sum_{k\in P}\big[(1-x_k^2)+(1-y_k^2)\big]\nonumber\\
+ &\le2d.\label{eq:chain}
+\end{align}
+For the second inequality, $x^2+y^2-xy\le\max(x^2,y^2)\le1$ on $[0,1]^2$. Equality in this scalar inequality occurs only at $(0,1),(1,0),(1,1)$. Equality throughout \eqref{eq:chain} therefore places every magnitude pair on $P$ among these three corners and forces $x_ky_k=1$ on $Q$. This proves the rigidity assertion.
+\end{proof}
+
+\section{Global optimality at conference orders}
+\begin{theorem}\label{thm:even}
+If $n\equiv2\pmod4$ and $n\ge6$, then
+\begin{equation}\label{eq:main}
+ u(n)\ge\frac{1}{\sqrt{n-1}}.
+\end{equation}
+Equality holds if and only if there exists a symmetric conference matrix of order $n$. In the equality case every minimizer is equivalent, by independent signed row and column permutations, to such a matrix divided by $\sqrt{n-1}$.
+\end{theorem}
+\begin{proof}
+Three sign rows of length $n\equiv2\pmod4$ cannot be pairwise orthogonal. Indeed, after coordinate sign changes the first is all $+1$, and the second and third would each have $n/2$ negative positions. Their mutual Hamming distance is even, whereas orthogonality requires that distance to equal the odd integer $n/2$. Thus among the sign rows of any $O\in O(n)$ there is a nonorthogonal pair. Its sign dot product is an even nonzero integer, of absolute value at least $2$. Lemma~\ref{lem:round} gives $d\ge1$, hence \eqref{eq:main}.
+
+Suppose equality holds. Now $d=1$, so every nonorthogonal sign-row pair has $|\langle S_i,S_j\rangle|=2$ and attains equality in Lemma~\ref{lem:round}. Both its scaled rows have exactly one zero and all other magnitudes one. At most one sign row can be orthogonal to all the others, since two such rows and any third would be an orthogonal triple. Consequently all but possibly one row of $B$ have this form. Every column of $B$ has squared norm $n-1$. Subtracting the integer contribution of the known rows shows that the squared entry in a remaining row, if present, is an integer in $[0,1]$. That row also has exactly one zero. Each column contains exactly one zero, so a column permutation puts all zero entries on the diagonal. Together with $BB^{\mathsf T}=(n-1)I$, this gives a conference matrix.
+
+It remains to prove symmetry up to equivalence. Normalize the first row and column by independent sign changes so that all nonzero entries therein are $+1$. Orthogonality with row 1 implies that, for any $i>1$, the product of the $n-2$ nonzero entries of row $i$ outside column 1 is $+1$: precisely $(n-2)/2$ of them are negative, an even number. For distinct $i,j>1$, orthogonality implies that their products outside columns $1,i,j$ sum to $-1$. Exactly $(n-2)/2$ of these $n-3$ products are therefore negative, so their product is again $+1$. Comparing the two row products leaves $B_{ij}B_{ji}=1$. The matrix is symmetric. Conversely, any conference matrix scaled by $1/\sqrt{n-1}$ is orthogonal and attains \eqref{eq:main}.
+\end{proof}
+
+\begin{corollary}[Paley orders]\label{cor:paley}
+For any odd prime power $q\equiv1\pmod4$, $u(q+1)=q^{-1/2}$.
+\end{corollary}
+\begin{proof}
+Paley's standard construction \cite{paley} uses the quadratic character $\chi$ of $\mathbb F_q$ (with $\chi(0)=0$). Index by $\mathbb F_q\cup\{\infty\}$ and set $C_{xy}=\chi(x-y)$, $C_{\infty,x}=C_{x,\infty}=1$ for finite $x$, and $C_{\infty,\infty}=0$. Since $\chi(-1)=1$, the matrix is symmetric. The zero character sum and $\sum_z\chi(z-x)\chi(z-y)=-1$ for distinct $x,y$ give $CC^{\mathsf T}=qI$. The latter identity follows by the substitution $(z-x)/(z-y)$, which bijects $\mathbb F_q\setminus\{y\}$ with $\mathbb F_q\setminus\{1\}$. Apply Theorem~\ref{thm:even}.
+\end{proof}
+
+\section{Odd orders}
+\begin{theorem}\label{thm:odd}
+For odd $n\ge3$,
+\begin{equation}u(n)\ge(n-3/4)^{-1/2},\end{equation}
+with equality exactly at $n=3$ among these orders. Moreover, if $n\equiv1\pmod4$ and $2n-1$ is not a square, or if $n\equiv3\pmod4$ and no Hadamard matrix of order $n+1$ exists, then $u(n)\ge(n-3/2)^{-1/2}$.
+\end{theorem}
+\begin{proof}
+For odd $n$ every pair of sign rows has odd dot product. If $d\ge1$, the first bound follows. Otherwise every magnitude of $B$ is at least $r=\sqrt{1-d}$. For each pair of magnitudes,
+\[1-xy=(1-x)+x(1-y)\le (1-x)+(1-y)
+\le\frac{(1-x^2)+(1-y^2)}{1+r}.\]
+Use the first inequality of \eqref{eq:chain}: $1\le\delta\le2d/(1+r)=2(1-r)$, hence $r\le1/2$ and $d\ge3/4$.
+
+Suppose $d=3/4$. Every row pair attains these inequalities. Every non-unit magnitude must equal $r=1/2$, so each row and column contains exactly one half-magnitude entry. Permute columns to put them on the diagonal and choose row signs to make the diagonal $+1/2$. For two distinct rows the $n-2$ off-diagonal products away from their two diagonal coordinates sum to an odd integer. The remaining two products, each $\pm1/2$, must cancel this odd integer and consequently have equal signs. Thus $B=S+I/2$ for a symmetric zero-diagonal sign matrix $S$ with all off-diagonal entries $\pm1$. The equality $B^2=(n-3/4)I$ gives $S^2+S=(n-1)I$. Trace zero and the two possible eigenvalues $(-1\pm\sqrt{4n-3})/2$ imply $k=\sqrt{4n-3}$ is an integer dividing $n$. Since $4n=k^2+3$, one has $k\mid3$, so for $n\ge3$ equality forces $n=3$. At that order $(3I-2J)/3$ attains $2/3$, where $J$ is the all-ones matrix.
+
+For the additional bounds, normalize each sign row to have an even number of negative entries. If all pairwise sign inner products have absolute value one, they are all congruent to $n$ modulo 4. When $n\equiv1\pmod4$ their Gram matrix is $(n-1)I+J$. Its determinant $(n-1)^{n-1}(2n-1)$ must be a square, so $2n-1$ is a square. When $n\equiv3\pmod4$ their Gram matrix is $(n+1)I-J$. Appending the all-ones column yields $n$ orthogonal sign rows of length $n+1$ and squared norm $n+1$; completing to a square orthogonal array forces the remaining row to consist of signs as well, by column norms. Thus a Hadamard matrix of order $n+1$ exists. If either necessary condition fails, some sign dot product has magnitude at least three, and Lemma~\ref{lem:round} yields $d\ge3/2$.
+\end{proof}
+
+\section{Quantum-walk application}
+For a real bipartite Hamiltonian $A=\left(\begin{smallmatrix}0&B\\ B^{\mathsf T}&0\end{smallmatrix}\right)$, set $D=\operatorname{diag}(I,iI)$. Then $D^*(iA)D$ is real skew-symmetric, so $D^*e^{itA}D$ is real orthogonal and has the same entrywise magnitudes as the propagator $U(t)=e^{itA}$. The transition matrix $M(t)=|U(t)|^{\circ2}$ therefore obeys, when $n\equiv2\pmod4$ and $n\ge6$,
+\begin{equation}\label{eq:quantum}
+ \max_{x,y}M_{xy}(t)\ge\frac1{n-1},\qquad
+ \max_{x,y}\left(M_{xy}(t)-\frac1n\right)\ge\frac1{n(n-1)}.
+\end{equation}
+This extends beyond cycles. The analogous odd-order lower bound is $1/(n-3/4)$. The diagonal gauge is the usual bipartite-walk observation; the quantitative bound is the application of the present argument. For even cycles compare the recent quantitative work of Balani \cite{balani}, which also addresses orders divisible by four. We do not claim that those additional orders follow from \eqref{eq:quantum}.
+
+If a discrete random observation time produces exact uniform average mixing, $\sum_jp_jM(t_j)=J/n$, then any atom at time $t_j$ satisfies $p_j\le(n-1)/n$ by nonnegativity and \eqref{eq:quantum}. Consequently $H(p)\ge h_2(1/n)$, where $h_2$ is binary Shannon entropy. Equality in this lower bound forces a two-atom law with masses $(n-1)/n$ and $1/n$. Theorem~\ref{thm:even} then forces the dominant mixing matrix to equal $(J-P)/(n-1)$ for a permutation matrix $P$, and the second matrix must equal $P$. Conversely such a pair of times attains the entropy bound. These are conditional resource bounds for graphs admitting such a law, not a new existence claim for all bipartite graphs.
+
+\section*{Reproducibility and AI disclosure}
+The proof is analytic. The accompanying integer-arithmetic checks reproduce standard Paley conference witnesses at sixteen orders and test the elementary scalar equality cases on a rational grid. Such checks are not a substitute for the proofs. A separate Lean file records the formalization status of the global lower bound. The mathematical discovery, derivation, code, literature research and drafting were substantially AI-generated or AI-assisted by OpenAI ChatGPT, including its Dot assistant. No independent human peer review is claimed; this is an anonymous research manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{paley} R. E. A. Paley, On orthogonal matrices, \emph{J. Math. Phys.} 12 (1933), 311--320. \href{https://doi.org/10.1002/sapm1933121311}{doi:10.1002/sapm1933121311}.
+\bibitem{jaming} P. Jaming and M. Matolcsi, On the existence of flat orthogonal matrices, \emph{Acta Math. Hungar.} 147 (2015), 179--188. \href{https://doi.org/10.1007/s10474-015-0517-6}{doi:10.1007/s10474-015-0517-6}.
+\bibitem{alexeev} B. Alexeev, J. Jasper and D. G. Mixon, Asymptotically optimal approximate Hadamard matrices, \emph{Bull. Lond. Math. Soc.} (2026). \href{https://doi.org/10.1112/blms.70525}{doi:10.1112/blms.70525}.
+\bibitem{pah} M. T. Mohan, On some $p$-almost Hadamard matrices, \emph{Operators and Matrices} 13 (2019), 253--281. \href{https://doi.org/10.7153/oam-2019-13-17}{doi:10.7153/oam-2019-13-17}.
+\bibitem{mo} I. G. Teixeira, MathOverflow \#508520, question and conference-order conjecture (2026). \href{https://mathoverflow.net/questions/508520/}{Original discussion}.
+\bibitem{balani} R. Balani, arXiv:2612.33602v2 (2026). \href{https://arxiv.org/abs/2612.33602}{arXiv:2612.33602}.
+\end{thebibliography}
+\end{document}

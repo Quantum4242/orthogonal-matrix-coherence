@@ -1,0 +1,17 @@
+name: Lean and arithmetic replay
+on:
+  workflow_dispatch:
+  push:
+    paths: ['Lean/**', 'scripts/verify-lean.sh', '.github/workflows/verify.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: node reproduction/orthogonal-coherence-replay.mjs
+      - run: bash scripts/verify-lean.sh

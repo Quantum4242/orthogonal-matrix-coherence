@@ -1,0 +1,17 @@
+Paley order 6 field size 5 Gram qI verified; exact minimum squared 1/5
+Paley order 10 field size 9 Gram qI verified; exact minimum squared 1/9
+Paley order 14 field size 13 Gram qI verified; exact minimum squared 1/13
+Paley order 18 field size 17 Gram qI verified; exact minimum squared 1/17
+Paley order 26 field size 25 Gram qI verified; exact minimum squared 1/25
+Paley order 30 field size 29 Gram qI verified; exact minimum squared 1/29
+Paley order 38 field size 37 Gram qI verified; exact minimum squared 1/37
+Paley order 42 field size 41 Gram qI verified; exact minimum squared 1/41
+Paley order 50 field size 49 Gram qI verified; exact minimum squared 1/49
+Paley order 54 field size 53 Gram qI verified; exact minimum squared 1/53
+Paley order 62 field size 61 Gram qI verified; exact minimum squared 1/61
+Paley order 74 field size 73 Gram qI verified; exact minimum squared 1/73
+Paley order 90 field size 89 Gram qI verified; exact minimum squared 1/89
+Paley order 98 field size 97 Gram qI verified; exact minimum squared 1/97
+Paley order 122 field size 121 Gram qI verified; exact minimum squared 1/121
+Paley order 170 field size 169 Gram qI verified; exact minimum squared 1/169
+PASS 16 Paley orders, 904 rows, 81664 exact Gram entries, 10201 scalar tests, 700 parity checks; n=3 equality verified.
