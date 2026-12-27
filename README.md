@@ -1,6 +1,6 @@
 # Sharp Entrywise Bounds for Real Orthogonal Matrices
 
-Anonymous AI-assisted research manuscript, 27 December 2026.
+Anonymous AI-assisted research manuscript, 27 December 2026. [中文说明](README.zh-CN.md) · [Releases](https://github.com/Quantum4242/orthogonal-matrix-coherence/releases) · [CI](https://github.com/Quantum4242/orthogonal-matrix-coherence/actions/workflows/verify.yml)
 
 For a real orthogonal matrix of order n, let u(n) be the minimum possible largest absolute entry. We prove that for n = 2 modulo 4, n ≥ 6, u(n) ≥ 1/√(n−1). Equality holds exactly when a symmetric conference matrix of that order exists; all minimizers are equivalent to normalized conference matrices. The result gives the exact value at every Paley conference order, and yields further odd-order and bipartite quantum-walk inequalities.
 
@@ -10,8 +10,28 @@ For a real orthogonal matrix of order n, let u(n) be the minimum possible larges
 - [Integer-arithmetic checks](reproduction/orthogonal-coherence-replay.mjs): sixteen Paley witnesses, 81,664 Gram entries, scalar checks and parity checks. The proof does not rely on enumeration.
 - [Provenance and literature](PROVENANCE.md).
 
-## Verification
+## Scope and verification
+
+| Result | Status |
+| --- | --- |
+| Global lower bound for n ≡ 2 (mod 4), n ≥ 6 | Lean-certified |
+| Equality iff a symmetric conference matrix exists; signed-permutation rigidity | Lean-certified |
+| Basic odd-order lower bound | Lean-certified |
+| Classical Paley witnesses | Analytic, with exact finite-field checks |
+| Odd-order equality and stronger odd-order lower bounds | Analytic |
+| Bipartite quantum-walk deviation and sampling entropy bounds | Analytic |
+
+All three Lean source modules (703 lines) are unchanged from [v1.0.0](https://github.com/Quantum4242/orthogonal-matrix-coherence/releases/tag/v1.0.0). The full original [clean GitHub replay](https://github.com/Quantum4242/orthogonal-matrix-coherence/actions/runs/52088708708) completed with eleven standard-only axiom reports. For exact reproduction, the archived sources and SHA-256 manifest are included in each release.
+
+## Reproduce
+
+```sh
+sha256sum -c SHA256SUMS
+node reproduction/orthogonal-coherence-replay.mjs
+bash scripts/verify-lean.sh
+```
+
 
 Run `node reproduction/orthogonal-coherence-replay.mjs` and `bash scripts/verify-lean.sh` on an x86_64 Linux system with network access, curl, git, tar and zstd. The script creates a temporary fresh Mathlib checkout with pinned revision and checks the Lean theorem. A GitHub workflow independently replays all three modules and the exact arithmetic checks.
 
-This is an anonymous research manuscript prepared for review. AI assistance is disclosed in the manuscript. It has not received independent human peer review. No project-wide licence is granted by this draft.
+This is an anonymous research manuscript prepared for review. AI assistance is disclosed in the manuscript. It has not received independent human peer review. No project-wide licence is granted. See [provenance](PROVENANCE.md) and [version history](CHANGELOG.md).

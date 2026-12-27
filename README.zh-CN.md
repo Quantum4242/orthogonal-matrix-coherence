@@ -9,3 +9,12 @@
 - [验证方法与日志](verification/local-audit.txt)、[整数算术复核](reproduction/orthogonal-coherence-replay.mjs)
 
 这是对 conference 阶数的条件等号存在性刻画，不是证明所有 $n\equiv2\pmod4$ 都存在 conference 矩阵，也不宣称解决 Hadamard 猜想。本文由 AI 实质性辅助研究与撰写，尚未获得独立人类同行评审。研究来源与文献见英文论文和 [PROVENANCE](PROVENANCE.md)。
+
+
+## 发表与复现
+
+- [正式版本](https://github.com/Quantum4242/orthogonal-matrix-coherence/releases)；[原始完整 CI 验证](https://github.com/Quantum4242/orthogonal-matrix-coherence/actions/runs/52088708708)。
+- Lean 共 3 个模块、703 行，11 项标准公理审计。锐下界、等号存在性及极值刚性、奇数阶基本下界已形式化；Paley 经典构造、奇数阶强化以及二部量子行走与采样熵的应用为解析结果。
+- Monterde 已经证明加权二部图全局近似均匀混合的定性阶数限制；Balani 对实二部循环哈密顿量证明了定量界。本文的量子应用是相应阶数上更强的单侧定量界，覆盖一般二部哈密顿量，不宣称解决所有阶数或每个指定起点的局部混合。
+- 下载版本后，可依次运行 `sha256sum -c SHA256SUMS`、`node reproduction/orthogonal-coherence-replay.mjs`、`bash scripts/verify-lean.sh`。
+- [版本记录](CHANGELOG.md)。目前未授予项目整体许可，未经过独立人类同行评审。

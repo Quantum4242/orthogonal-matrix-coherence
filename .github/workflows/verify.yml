@@ -2,7 +2,7 @@ name: Lean and arithmetic replay
 on:
   workflow_dispatch:
   push:
-    paths: ['Lean/**', 'scripts/verify-lean.sh', '.github/workflows/verify.yml']
+    paths: ['Lean/**', 'scripts/verify-lean.sh', '.github/workflows/verify.yml', 'SHA256SUMS', 'reproduction/**']
 permissions:
   contents: read
 jobs:
@@ -13,5 +13,6 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - run: sha256sum -c SHA256SUMS
       - run: node reproduction/orthogonal-coherence-replay.mjs
       - run: bash scripts/verify-lean.sh
