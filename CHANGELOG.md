@@ -1,5 +1,11 @@
 # Version history
 
+## v1.1.1 — Prior-work attribution correction (29 December 2026)
+
+- Add a prominent bilingual attribution notice for Eriksson’s 27 November 2026 earlier preprint and clarify the status of overlapping results.
+- Update both full manuscripts, PDF and LaTeX, the bibliography, provenance, and README framing.
+- Retain all previous tags and release artifacts. All three Lean modules, exact arithmetic verifier and historical verification results are unchanged. No claim of newly established priority for additional applications.
+
 ## v1.1.0 — Complete bilingual release
 
 - Full Simplified Chinese manuscript and editable LaTeX source, corresponding to the revised English manuscript.

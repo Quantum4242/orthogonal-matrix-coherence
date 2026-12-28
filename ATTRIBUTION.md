@@ -1,0 +1,9 @@
+# Prior-work attribution correction / 在先成果与归属更正
+
+**Prior-work correction (29 December 2026).** After release we located [Lluis Eriksson’s 27 November 2026 preprint](https://airr.science/papers/ARR-2026-5Y9MGC61VC8XTT4G/versions/v1/), whose Theorems 1–2 already state the core even-order bound and conference-matrix rigidity, and the basic odd-order bound and its equality obstruction. These overlapping results are independent rederivations, not claims of priority. Our matrix-level Lean formalization and additional applications are retained; priority of the additional refinements has not been established. [Full attribution notice](ATTRIBUTION.md).
+
+**在先成果与归属更正（2026年12月29日）。** 发布后，我们发现 [Lluis Eriksson 于2026年11月27日公开的预印本](https://airr.science/papers/ARR-2026-5Y9MGC61VC8XTT4G/versions/v1/)。其定理1–2已陈述本文的核心偶数阶锐界、conference 矩阵刚性、基本奇数阶界与等号障碍。重合部分为独立复证，不再主张首创。保留矩阵层级 Lean 认证与附加应用；额外推论的优先权尚未确认。[完整归属说明](ATTRIBUTION.md)。
+
+The earlier public manuscript is Lluis Eriksson, *Orthogonal Minimax Coherence, Conference-Matrix Rigidity, and Cyclotomic MUB Obstructions*, AIRR.SCIENCE, ARR-2026-5Y9MGC61VC8XTT4G, version 1 (27 November 2026, 14:31:05 UTC), [permanent manuscript](https://airr.science/papers/ARR-2026-5Y9MGC61VC8XTT4G/versions/v1/), [verification repository](https://github.com/lluiseriksson/orthogonal-minimax-coherence-and-conference-rigidity). Its Theorems 1–2 and parity/rounding approach substantially overlap the original release. AIRR screening is not journal peer review. We discovered the earlier public manuscript during the 29 December priority recheck and apologize for the omission. The independently developed matrix-level Lean formalization remains useful; the additional odd-order and quantum-walk results are retained with priority unestablished. All previous release tags, original PDFs, Lean sources and verification logs remain accessible and unchanged.
+
+此前文献调研未发现上述论文，12月29日补查确认；在此更正并致歉。保留原有版本、验证源代码及日志，重合部分仅作为独立复证及形式化，不宣称优先权。本文与在先手稿均未经期刊同行评审。

@@ -1,6 +1,6 @@
 # Verification and reproducibility
 
-This release contains three project Lean modules, 703 source lines, an exact arithmetic replay and two complete manuscripts. The English and Chinese manuscripts give the same theorem statements, proofs, six numbered equations and seven references. Neither manuscript claims independent human peer review. The new Chinese manuscript is a translation of the revised English one, not a new mathematical result.
+This release contains three project Lean modules, 703 source lines, an exact arithmetic replay and two complete manuscripts. The English and Chinese manuscripts give the same theorem statements and proofs, with eight references. Neither manuscript claims independent human peer review. The Chinese manuscript is a translation of the English one, not a new mathematical result. The attribution correction in v1.1.1 changes bibliographic and framing material only; the overlapping theorems are explicitly credited to earlier work by Eriksson (2026-11-27). See [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ## Theorem-to-source crosswalk
 

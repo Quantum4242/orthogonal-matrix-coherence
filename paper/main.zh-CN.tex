@@ -27,10 +27,10 @@
 \vspace{3mm}
 {\large Conference 矩阵的刚性及其在量子行走中的应用\par}
 \vspace{4mm}
-2026 年 12 月 27 日
+2026 年 12 月 27 日；2026 年 12 月 29 日修订归属
 \end{center}
 \begin{abstract}
-给定实正交矩阵 $O\in O(n)$，考虑其最大元素绝对值 $\|O\|_{\max}$。本文证明，当 $n\equiv2\pmod4$ 且 $n\ge6$ 时，任意实正交矩阵均满足 $\|O\|_{\max}\ge(n-1)^{-1/2}$。等号成立当且仅当该阶数存在对称 conference 矩阵；所有等号情形通过独立的行列符号变换、置换及尺度归一化均可化为这类矩阵。由此解决了 conference 阶数上的最优值猜想，特别是所有 $n=q+1$、其中 $q\equiv1\pmod4$ 为奇素数幂的 Paley 阶数。证明的核心是一条两行符号舍入不等式；同一不等式还给出奇数阶的改进下界，以及二部量子行走精确随机时间均匀混合中单个采样时刻概率的上界。
+给定实正交矩阵 $O\in O(n)$，考虑其最大元素绝对值 $\|O\|_{\max}$。本文给出 Eriksson\cite{eriksson} 在先结论的独立复证：当 $n\equiv2\pmod4$ 且 $n\ge6$ 时，任意实正交矩阵均满足 $\|O\|_{\max}\ge(n-1)^{-1/2}$。等号成立当且仅当该阶数存在对称 conference 矩阵；所有等号情形通过独立的行列符号变换、置换及尺度归一化均可化为这类矩阵。由此得到 conference 阶数上的最优值，特别是所有 $n=q+1$、其中 $q\equiv1\pmod4$ 为奇素数幂的 Paley 阶数。本文保留两行符号舍入证明及矩阵层级 Lean 形式化，并给出附加奇数阶界与随机时间量子行走应用。基本奇数阶界及等号障碍同样见 Eriksson 的在先论文。重合结论及未经优先权核查的额外推论均不作首创声明。
 \end{abstract}
 \section{引言}
 定义
@@ -40,7 +40,7 @@
 \end{equation}
 正交群的紧性保证最小值存在。由任意一行的单位范数可得 $u(n)\ge n^{-1/2}$，等号成立当且仅当存在 $n$ 阶实 Hadamard 矩阵。将 $O(n)$ 换为 $SO(n)$ 不改变最优值，因为改变一行的符号即可调整行列式。Jaming 和 Matolcsi 系统研究了平坦正交矩阵的存在问题\cite{jaming}；Alexeev、Jasper 和 Mixon 给出了近期的一般渐近上界\cite{alexeev}。在不具有 Hadamard 矩阵的阶数，精确最优值的确定更为困难。Mohan 证明了归一化 conference 矩阵在逐元素 $p$-范数优化中的局部极小性\cite{pah}。Teixeira 根据数值探索明确提出了 conference 阶数上全局最优性的猜想\cite{mo}。
 
-本文给出全局最优值及全部极值矩阵的刻画。我们不主张在此前未知的阶数构造出 conference 矩阵；核心贡献是锐下界、等号刚性及其推论。经典 Paley 构造的归属仍为 Paley\cite{paley}。
+初版发布后，我们发现 Eriksson 于2026年11月27日公开的预印本\cite{eriksson}已给出全局下界、conference 矩阵刚性、基本奇数阶界及其等号障碍。本文证明为独立推导，但重合数学结论的公开优先权归于在先工作。本文保留完整的矩阵层级 Lean 形式化，并讨论附加下界与应用，其优先权尚未确认。不主张在未知阶数构造 conference 矩阵；经典 Paley 构造归于 Paley\cite{paley}。
 \section{两行符号舍入不等式}
 \begin{lemma}[符号亏损]\label{lem:round}
 设 $R$ 的各行为长度 $n$ 的标准正交实向量。令 $M=\|R\|_{\max}>0$、$B=R/M$ 及 $d=n-M^{-2}$。将 $B$ 的元素符号化，零元素任取正或负号，记所得符号矩阵为 $S$。则对任意不同的行 $i,j$，
@@ -81,6 +81,7 @@
 经典 Paley 构造\cite{paley} 使用有限域 $\mathbb F_q$ 的二次特征标 $\chi$，约定 $\chi(0)=0$。以 $\mathbb F_q\cup\{\infty\}$ 为指标集合，定义有限指标上的 $C_{xy}=\chi(x-y)$，并令 $C_{\infty,x}=C_{x,\infty}=1$、$C_{\infty,\infty}=0$。由 $\chi(-1)=1$ 知其对称；利用特征标零和关系及不同 $x,y$ 时的恒等式 $\sum_z\chi(z-x)\chi(z-y)=-1$，可得 $CC^{\mathsf T}=qI$。后一个恒等式可由变量代换 $(z-x)/(z-y)$ 得到，该代换将 $\mathbb F_q\setminus\{y\}$ 双射至 $\mathbb F_q\setminus\{1\}$。应用定理\ref{thm:even} 即得结论。
 \end{proof}
 \section{奇数阶情形}
+基本下界及其等号障碍已见文献\cite{eriksson}；此处保留独立证明并给出附加条件。
 \begin{theorem}\label{thm:odd}
 对任意奇数 $n\ge3$，
 \begin{equation}
@@ -119,6 +120,7 @@
 \bibitem{alexeev} B. Alexeev, J. Jasper and D. G. Mixon, Asymptotically optimal approximate Hadamard matrices, \emph{Bull. Lond. Math. Soc.} 58 (2026), e70525. \href{https://doi.org/10.1112/blms.70525}{doi:10.1112/blms.70525}.
 \bibitem{pah} M. T. Mohan, On some $p$-almost Hadamard matrices, \emph{Operators and Matrices} 13 (2019), 253--281. \href{https://doi.org/10.7153/oam-2019-13-17}{doi:10.7153/oam-2019-13-17}.
 \bibitem{mo} I. G. Teixeira, MathOverflow \#508520, question and conference-order conjecture (2026). \href{https://mathoverflow.net/questions/508520/}{Original discussion}.
+\bibitem{eriksson} L. Eriksson, Orthogonal Minimax Coherence, Conference-Matrix Rigidity, and Cyclotomic MUB Obstructions, AIRR.SCIENCE, ARR-2026-5Y9MGC61VC8XTT4G, v1 (27 November 2026). \href{https://airr.science/papers/ARR-2026-5Y9MGC61VC8XTT4G/versions/v1/}{Permanent version}.
 \bibitem{monterde} H. Monterde, Local $\epsilon$-uniform mixing in continuous quantum walks (2026), \href{https://arxiv.org/abs/2603.20977}{arXiv:2603.20977}.
 \bibitem{balani} R. Balani, Uniform mixing of continuous-time quantum walks on cycles and Schanuel's conjecture (2026), \href{https://arxiv.org/abs/2612.33602v2}{arXiv:2612.33602v2}.
 \end{thebibliography}

@@ -11,12 +11,12 @@
 \newcommand{\maxnorm}{\lVert\cdot\rVert_{\max}}
 \title{Sharp Entrywise Bounds for Real Orthogonal Matrices\\[1mm]\large Conference-Matrix Rigidity and a Quantum-Walk Application}
 \author{}
-\date{27 December 2026}
+\date{27 December 2026; attribution revised 29 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 For $O\in O(n)$, consider the largest absolute entry $\|O\|_{\max}$.
-We prove that, when $n\equiv2\pmod4$ and $n\ge6$, every real orthogonal matrix satisfies $\|O\|_{\max}\ge(n-1)^{-1/2}$. Equality is attainable exactly at orders admitting a symmetric conference matrix; all equality cases are conference matrices up to scaling and signed row and column permutations. This settles the proposed conference-order value, in particular for all Paley orders $n=q+1$ with $q\equiv1\pmod4$ an odd prime power. The proof is based on a two-row sign-rounding inequality. The same inequality yields a strict improvement of the trivial bound at odd orders, and bounds the dominant probability of an exact random-time uniform mixing law for bipartite quantum walks.
+We give an independently developed proof of the bound previously reported by Eriksson \cite{eriksson}: when $n\equiv2\pmod4$ and $n\ge6$, every real orthogonal matrix satisfies $\|O\|_{\max}\ge(n-1)^{-1/2}$. Equality is attainable exactly at orders admitting a symmetric conference matrix; all equality cases are conference matrices up to scaling and signed row and column permutations. This gives the proposed conference-order value, including all Paley orders $n=q+1$ with $q\equiv1\pmod4$ an odd prime power. We retain our two-row sign-rounding proof and matrix-level Lean formalization, and give additional odd-order bounds and a random-time quantum-walk application. The basic odd-order bound and equality obstruction also appeared in Eriksson's earlier preprint. We make no priority claim for overlapping results or unreviewed refinements.
 \end{abstract}
 
 \section{Introduction}
@@ -27,7 +27,7 @@ Define
 \end{equation}
 Compactness ensures attainment. The norm of any row gives $u(n)\ge n^{-1/2}$, with equality exactly when a real Hadamard matrix of order $n$ exists. The value is unchanged when $O(n)$ is replaced by $SO(n)$, since a row sign change adjusts the determinant. Flat orthogonal matrices were studied systematically by Jaming and Matolcsi \cite{jaming}; recent general asymptotic upper bounds are given in \cite{alexeev}. At non-Hadamard orders exact sharp values are more elusive. Mohan proved local minimality results for normalized conference matrices in entrywise $p$-norm optimization \cite{pah}. Teixeira \cite{mo} explicitly conjectured their global optimality at conference orders, supported by numerical exploration.
 
-The present argument establishes that global value and describes all extremizers. No existence theorem for conference matrices at currently unknown orders is claimed. The contribution is the lower bound, equality rigidity and their consequences, not Paley's classical construction \cite{paley}.
+After the initial release, we located Eriksson's preprint \cite{eriksson}, publicly dated 27 November 2026, with the global bound, conference-matrix rigidity and the basic odd-order bound with its equality obstruction. Our proof was developed independently, but those mathematical claims overlap and priority belongs to the earlier public work. We retain a complete matrix-level Lean formalization and examine additional bounds and applications, whose priority has not been established. No new conference-matrix existence theorem at unknown orders is claimed; the Paley construction is classical \cite{paley}.
 
 \section{A two-row rounding inequality}
 \begin{lemma}[Sign deficit]\label{lem:round}
@@ -72,6 +72,7 @@ Paley's standard construction \cite{paley} uses the quadratic character $\chi$ o
 \end{proof}
 
 \section{Odd orders}
+The basic bound and its equality obstruction were reported in \cite{eriksson}; we include the independent proof and additional conditions below.
 \begin{theorem}\label{thm:odd}
 For odd $n\ge3$,
 \begin{equation}u(n)\ge(n-3/4)^{-1/2},\end{equation}
@@ -107,6 +108,7 @@ The proof is analytic. The accompanying integer-arithmetic checks reproduce stan
 \bibitem{alexeev} B. Alexeev, J. Jasper and D. G. Mixon, Asymptotically optimal approximate Hadamard matrices, \emph{Bull. Lond. Math. Soc.} 58 (2026), e70525. \href{https://doi.org/10.1112/blms.70525}{doi:10.1112/blms.70525}.
 \bibitem{pah} M. T. Mohan, On some $p$-almost Hadamard matrices, \emph{Operators and Matrices} 13 (2019), 253--281. \href{https://doi.org/10.7153/oam-2019-13-17}{doi:10.7153/oam-2019-13-17}.
 \bibitem{mo} I. G. Teixeira, MathOverflow \#508520, question and conference-order conjecture (2026). \href{https://mathoverflow.net/questions/508520/}{Original discussion}.
+\bibitem{eriksson} L. Eriksson, Orthogonal Minimax Coherence, Conference-Matrix Rigidity, and Cyclotomic MUB Obstructions, AIRR.SCIENCE, ARR-2026-5Y9MGC61VC8XTT4G, v1 (27 November 2026). \href{https://airr.science/papers/ARR-2026-5Y9MGC61VC8XTT4G/versions/v1/}{Permanent version}.
 \bibitem{monterde} H. Monterde, Local $\epsilon$-uniform mixing in continuous quantum walks (2026), \href{https://arxiv.org/abs/2603.20977}{arXiv:2603.20977}.
 \bibitem{balani} R. Balani, Uniform mixing of continuous-time quantum walks on cycles and Schanuel's conjecture (2026), \href{https://arxiv.org/abs/2612.33602v2}{arXiv:2612.33602v2}.
 \end{thebibliography}
